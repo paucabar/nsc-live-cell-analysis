@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24635439.svg)](https://doi.org/10.5281/zenodo.24635439)
 
 Code for the chapter **"Bioimage Analysis for Live-Cell Imaging of Neural Stem Cell Cultures"**
-(Carrillo-Barberà P, Sgattoni C, Porlan E, Morante-Redolat JM, Fariñas I; Neuromethods, Springer; in press).
+(Carrillo-Barberà P, Sgattoni C, Porlan E, Fariñas I, Morante-Redolat JM; Neuromethods, Springer; in press).
 
 The scripts reproduce the analyses of the chapter's three parts from the data deposited on Zenodo in two records:
 the **annotated datasets** (DOI: [10.5281/zenodo.24634284](https://doi.org/10.5281/zenodo.24634284)) and the

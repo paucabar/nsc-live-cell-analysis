@@ -14,12 +14,16 @@ authors:
     orcid: "https://orcid.org/0000-0002-6214-6238"
   - family-names: Sgattoni
     given-names: Chiara
+    orcid: "https://orcid.org/0000-0003-0410-4635"
   - family-names: Porlan
     given-names: Eva
-  - family-names: Morante-Redolat
-    given-names: Jose Manuel
+    orcid: "https://orcid.org/0000-0003-0934-9711"
   - family-names: Fariñas
     given-names: Isabel
+    orcid: "https://orcid.org/0000-0003-2903-4960"
+  - family-names: Morante-Redolat
+    given-names: Jose Manuel
+    orcid: "https://orcid.org/0000-0003-0610-1665"
 repository-code: "https://github.com/paucabar/nsc-live-cell-analysis"
 license: MIT
 version: 1.0.0
