@@ -1,0 +1,16 @@
+# StarDist environment (fine-tuning and evaluation of StarDist; CPU on Windows, where TensorFlow has no GPU support).
+# Versions as used for the chapter (Python 3.10, StarDist 0.9.2, CSBDeep 0.8.2, TensorFlow 2.21).
+# Note: exporting a model for QuPath (model.export_TF) fails with TensorFlow >= 2.16 (Keras 3), see Subheading 4.5.
+name: nslc-stardist
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - tensorflow==2.21.0
+      - stardist==0.9.2
+      - csbdeep==0.8.2
+      - tifffile==2025.5.10
+      - imagecodecs==2025.3.30
+      - scikit-image==0.25.2

@@ -1,0 +1,16 @@
+# Cellpose-SAM environment (fine-tuning, evaluation, segmentation of the density movies; also used by QuPath's
+# BIOP Cellpose extension in the QuPath route). Versions as used for the chapter (Python 3.10, cellpose 4.0.8,
+# PyTorch 2.9.1 with CUDA 12.8). For a GPU, install the CUDA build of PyTorch for your system first
+# (https://pytorch.org), then create the environment; without it PyTorch runs on the CPU (slow).
+name: nslc-cpsam
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - cellpose==4.0.8
+      - tifffile==2025.5.10
+      - imagecodecs==2025.3.30
+      - opencv-python-headless==4.12.0.88
+      - matplotlib==3.10.9

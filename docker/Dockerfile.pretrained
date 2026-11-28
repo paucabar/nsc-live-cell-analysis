@@ -1,0 +1,4 @@
+FROM cellpose-custom:4.0.6-cu128
+
+# Pre-download cpsam model weights at build time (gpu=False -- GPU unavailable during docker build)
+RUN python3 -c "from cellpose import models; models.CellposeModel(model_type='cpsam', gpu=False)"

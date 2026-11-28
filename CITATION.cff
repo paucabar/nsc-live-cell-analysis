@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the chapter and this software release."
+type: software
+title: "nsc-live-cell-analysis: code for 'Bioimage Analysis for Live-Cell Imaging of Neural Stem Cell Cultures'"
+abstract: >-
+  Scripts that reproduce the analyses of a methods chapter on live-cell (Incucyte) imaging of
+  neural stem cell cultures: segmentation benchmarks and fine-tuning of Cellpose-SAM and StarDist,
+  neurosphere segmentation and fusion tracking (TrackMate) in seeding-density time-lapses, and a
+  CellProfiler pipeline (Cellpose-SAM in Docker) with image quality control, time-course and
+  morphological-profiling analyses of adherent cells. Runs on the accompanying Zenodo data record.
+authors:
+  - family-names: Carrillo-Barberà
+    given-names: Pau
+    orcid: "https://orcid.org/0000-0002-6214-6238"
+  - family-names: Sgattoni
+    given-names: Chiara
+  - family-names: Porlan
+    given-names: Eva
+  - family-names: Morante-Redolat
+    given-names: Jose Manuel
+  - family-names: Fariñas
+    given-names: Isabel
+repository-code: "https://github.com/paucabar/nsc-live-cell-analysis"
+license: MIT
+version: 1.0.0
+keywords:
+  - neural stem cells
+  - neurospheres
+  - live-cell imaging
+  - Incucyte
+  - Cellpose-SAM
+  - StarDist
+  - CellProfiler
+  - TrackMate
+  - morphological profiling

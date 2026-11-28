@@ -1,0 +1,16 @@
+# Analysis environment (statistics, profiling, readouts, classical baselines, QC panels).
+# Versions are those used for the chapter; newer versions are expected to work.
+name: nslc-analysis
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - scipy=1.13.1
+  - scikit-image=0.24.0
+  - scikit-learn=1.5.1
+  - matplotlib=3.9.2
+  - tifffile=2023.4.12
+  - imagecodecs=2023.1.23   # Incucyte TIFFs are LZW-compressed
+  - pillow=10.4.0
