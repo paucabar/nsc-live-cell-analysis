@@ -4,7 +4,8 @@ Code for the chapter **"Bioimage Analysis for Live-Cell Imaging of Neural Stem C
 (Carrillo-Barberà P, Sgattoni C, Porlan E, Morante-Redolat JM, Fariñas I; Neuromethods, Springer; in press).
 
 The scripts reproduce the analyses of the chapter's three parts from the data deposited on Zenodo in two records:
-the **annotated datasets** (DOI: [DOI]) and the **analysis data and trained models** (DOI: [DOI]).
+the **annotated datasets** (DOI: [10.5281/zenodo.24634284](https://doi.org/10.5281/zenodo.24634284)) and the
+**analysis data and trained models** (DOI: [10.5281/zenodo.24634780](https://doi.org/10.5281/zenodo.24634780)).
 
 | Chapter | Case study | Folder |
 |---|---|---|
