@@ -3,8 +3,8 @@
 Code for the chapter **"Bioimage Analysis for Live-Cell Imaging of Neural Stem Cell Cultures"**
 (Carrillo-Barberà P, Sgattoni C, Porlan E, Morante-Redolat JM, Fariñas I; Neuromethods, Springer; in press).
 
-The scripts reproduce the analyses of the chapter's three parts from the data deposited on Zenodo (data record
-DOI: [DOI]):
+The scripts reproduce the analyses of the chapter's three parts from the data deposited on Zenodo in two records:
+the **annotated datasets** (DOI: [DOI]) and the **analysis data and trained models** (DOI: [DOI]).
 
 | Chapter | Case study | Folder |
 |---|---|---|
@@ -12,9 +12,10 @@ DOI: [DOI]):
 | Section 2 (2.1–2.4); Fig. 3; videos | Floating neurospheres: seeding-density time-lapses, segmentation, the QuPath route, TrackMate fusion tracking, readouts | `2_neurospheres/` |
 | Section 3; Figs. 4–6; Box 5 | Adherent NSCs: CellProfiler pipeline (Cellpose-SAM in Docker), image QC, time course, morphological profiling, replication | `3_adherent/` |
 
-The data record also contains the **annotated datasets** used to train and benchmark the segmentation models: 202
-phase-contrast images of neurospheres and adherent NSCs with about 7,400 manually annotated objects (instance
-label masks), with their train/test splits, reusable under CC-BY 4.0 (see the data record's README).
+The annotated datasets, used to train and benchmark the segmentation models, are a resource on their own: manually
+annotated phase-contrast images with instance label masks and their training/test splits, reusable under CC-BY 4.0:
+neurospheres (96 images at 10x with 1,200 spheres, and 13 crops of the seeding-density time-lapses with 384 spheres)
+and adherent NSCs (93 images with 5,831 cells). See the README of that record.
 
 General-purpose tools used by the chapter are released separately:
 [qupath-daily](https://github.com/paucabar/qupath-daily) (QuPath scripts and the Cellpose-SAM training template;
@@ -24,8 +25,9 @@ DOI [10.5281/zenodo.24627090](https://doi.org/10.5281/zenodo.24627090)).
 
 ## Set-up
 
-1. **Data.** Download the data record from Zenodo and unpack it into one folder (it contains `adherent/`,
-   `benchmarks/`, `neurospheres/` and `models/`).
+1. **Data.** Download both Zenodo records and unpack them into the same folder. Together they give `adherent/`,
+   `benchmarks/`, `neurospheres/` and `models/` (the annotated datasets fill `benchmarks/` and
+   `neurospheres/density/annotation/`; the analysis record the rest).
 2. **Configuration.** Copy `config.example.ini` to `config.ini` and set `data_root` to that folder. Everything the
    scripts write goes below `output_root` (default `outputs/`); the data folder is only read. The `[tools]` entries
    are needed only for the steps that use them.
@@ -64,9 +66,9 @@ otherwise, so every step can also be run on its own.
 | Epochs (Subheading 4.3) | `epochs_check.py 200` | cpsam |
 | Final neurosphere models | `prepare_sphere_all.py`; `density_movies/prepare_density_data.py` → `density_movies/eval_holdout.py` → `density_movies/prepare_final_data.py` | analysis / cpsam |
 
-Datasets (data record `benchmarks/`): `sphere` (neurosphere benchmark, 10x, 2.48 µm/pixel; test = wells B4 and B6),
-`cell_phase` and `cell_phase-nuc` (adherent cells, 20x; test = 3 fields of view), `cell_pooled` (the training
-data of the adherent analysis model plus held-out images, Subheading 3.2), `sphere_all`, `sphere_dens_*` (training
+Datasets (`benchmarks/`, annotated-datasets record): `sphere` (neurosphere benchmark, 10x, 2.48 µm/pixel; test = wells B4 and B6),
+`cell_phase` and `cell_phase-nuc` (adherent cells, 20x; test = 3 fields of view), `cell_pooled` (all 93 annotated
+adherent images, split for the evaluation model of Subheading 3.2), `sphere_all`, `sphere_dens_*` (training
 sets of the final neurosphere models). Models: `models/benchmark/` (`bench_<dataset>` for Cellpose-SAM,
 `bench_stardist_sphere/` for StarDist; `bench_sphere_dens_all` is the final neurosphere model). `provenance/` shows
 how the datasets were built from the lab's annotation folders (not deposited).
@@ -120,7 +122,7 @@ Run `step1` before `step2`–`step4` and `step6`.
 
 ## Reproducibility checks
 
-The following were rerun from a fresh copy of the data record with these scripts (Windows 11, RTX 5070) and
+The following were rerun from a copy of the two data records with these scripts (Windows 11, RTX 5070) and
 compared with the chapter's results:
 
 - Table 2 and all per-image benchmark tables: identical; cell benchmark and density hold-out evaluation: identical.
@@ -138,5 +140,5 @@ Floating-point results of GPU inference can differ slightly between GPUs and lib
 
 ## Licence and citation
 
-Code: MIT (`LICENSE`). Data and models: CC-BY 4.0 (see the data record). If you use this code, please cite the
+Code: MIT (`LICENSE`). Data and models: CC-BY 4.0 (see the data records). If you use this code, please cite the
 chapter and this repository (`CITATION.cff`, Zenodo DOI of the release).
